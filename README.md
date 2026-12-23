@@ -9,6 +9,12 @@ log files ──> parsers ──> SQLite events ──> rules.json ──> alert
 
 ## Demo
 
+![Loading logs, detecting attacks and triaging an alert](docs/demo.gif)
+
+The HTML report:
+
+![HTML report listing seven alerts by severity](docs/report.png)
+
 ```bash
 ./demo.sh              # sample logs, throwaway database
 ```
