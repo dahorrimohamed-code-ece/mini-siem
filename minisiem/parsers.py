@@ -30,3 +30,35 @@ def parse_ssh(line, year):
         "ip": match["ip"],
         "raw": line,
     }
+
+
+WEB = re.compile(
+    r'^(?P<ip>[0-9a-fA-F.:]+) \S+ (?P<user>\S+) \[(?P<time>[^\]]+)\] '
+    r'"[A-Z]+ (?P<path>.*?) HTTP/[\d.]+" (?P<status>\d{3}) '
+)
+
+
+def parse_web(line, year=None):
+    """Parse one line of an Apache or Nginx access log (common or combined format)."""
+    line = line.rstrip("\n")
+    match = WEB.match(line)
+    if not match:
+        return None
+    try:
+        time = datetime.strptime(match["time"], "%d/%b/%Y:%H:%M:%S %z")
+    except ValueError:
+        return None
+    return {
+        "time": time.replace(tzinfo=None).isoformat(),
+        "source": "web",
+        "host": "web",
+        "action": "request",
+        "user": None if match["user"] == "-" else match["user"],
+        "ip": match["ip"],
+        "path": match["path"],
+        "status": int(match["status"]),
+        "raw": line,
+    }
+
+
+PARSERS = {"ssh": parse_ssh, "web": parse_web}

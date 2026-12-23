@@ -1,0 +1,16 @@
+[
+  {"name": "ssh-brute-force", "severity": "high", "type": "threshold",
+   "source": "ssh", "action": "login_failure", "threshold": 5, "window": 60},
+  {"name": "ssh-password-spraying", "severity": "high", "type": "threshold",
+   "source": "ssh", "action": "login_failure", "distinct": "user", "threshold": 4, "window": 300},
+  {"name": "ssh-success-after-failures", "severity": "critical", "type": "sequence",
+   "source": "ssh", "first": "login_failure", "then": "login_success", "threshold": 5, "window": 300},
+  {"name": "web-scanning", "severity": "medium", "type": "threshold",
+   "source": "web", "status": 404, "distinct": "path", "threshold": 5, "window": 60},
+  {"name": "web-sql-injection", "severity": "high", "type": "threshold",
+   "source": "web", "pattern": "union\\s+(all\\s+)?select|'\\s*or\\s+'?\\d+'?\\s*=|sleep\\(\\d+\\)|information_schema", "threshold": 1, "window": 300},
+  {"name": "web-path-traversal", "severity": "high", "type": "threshold",
+   "source": "web", "pattern": "\\.\\./|/etc/passwd", "threshold": 1, "window": 300},
+  {"name": "web-xss", "severity": "medium", "type": "threshold",
+   "source": "web", "pattern": "<script|javascript:|onerror\\s*=", "threshold": 1, "window": 300}
+]
